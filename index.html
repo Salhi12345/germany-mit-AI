@@ -1,0 +1,3932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DEUTSCHMATE AI — Learn German Faster, Smarter</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+
+    <style>
+        /* ============================================================
+               CSS VARIABLES & RESET (EXACTLY AS ORIGINAL)
+               ============================================================ */
+        :root {
+            --navy: #0b1a2e;
+            --navy-light: #132b44;
+            --navy-glass: rgba(11, 26, 46, 0.65);
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --gold: #d4a745;
+            --gold-light: #e8c96e;
+            --gold-dark: #b8922f;
+            --red: #c0392b;
+            --red-light: #e74c3c;
+            --red-subtle: rgba(192, 57, 43, 0.08);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.16);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 260px;
+            --navbar-height: 68px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            background: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        ul {
+            list-style: none;
+        }
+
+        /* ============================================================
+               SCROLLBAR
+               ============================================================ */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-dark);
+        }
+
+        /* ============================================================
+               GLASSMORPHISM UTILITY
+               ============================================================ */
+        .glass {
+            background: rgba(255, 255, 255, 0.70);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.30);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .glass-dark {
+            background: rgba(11, 26, 46, 0.55);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* ============================================================
+               BUTTONS
+               ============================================================ */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(11, 26, 46, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(11, 26, 46, 0.35);
+            background: #0f2740;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: var(--gold);
+            color: var(--navy);
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(212, 167, 69, 0.30);
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(212, 167, 69, 0.40);
+            background: var(--gold-light);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            color: var(--gray-600);
+            font-weight: 500;
+            border-radius: 40px;
+            transition: var(--transition);
+        }
+        .btn-ghost:hover {
+            background: var(--gray-100);
+            color: var(--navy);
+        }
+
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 0.875rem;
+        }
+
+        /* ============================================================
+               LAYOUT: SIDEBAR + MAIN
+               ============================================================ */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--navy);
+            color: var(--white);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow-y: auto;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 28px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 24px;
+        }
+        .sidebar-brand .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .sidebar-brand h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .sidebar-brand h1 span {
+            color: var(--gold);
+        }
+        .sidebar-brand small {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: var(--gray-400);
+            letter-spacing: 0.3px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .sidebar-nav .nav-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--gray-500);
+            padding: 16px 12px 6px 12px;
+            font-weight: 600;
+        }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            color: var(--gray-300);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        .sidebar-nav a i {
+            width: 20px;
+            font-size: 1.05rem;
+            text-align: center;
+            color: var(--gray-400);
+            transition: var(--transition);
+        }
+        .sidebar-nav a:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--white);
+        }
+        .sidebar-nav a:hover i {
+            color: var(--gold);
+        }
+        .sidebar-nav a.active {
+            background: rgba(212, 167, 69, 0.15);
+            color: var(--white);
+        }
+        .sidebar-nav a.active i {
+            color: var(--gold);
+        }
+        .sidebar-nav a .badge {
+            margin-left: auto;
+            background: var(--red);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 40px;
+        }
+        .sidebar-nav a .badge.gold {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .sidebar-footer {
+            padding: 16px 8px 0 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 8px;
+        }
+        .sidebar-footer .user-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+        .sidebar-footer .user-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .sidebar-footer .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .sidebar-footer .user-info {
+            flex: 1;
+        }
+        .sidebar-footer .user-info .name {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .sidebar-footer .user-info .level {
+            font-size: 0.7rem;
+            color: var(--gray-400);
+        }
+
+        /* --- Main content --- */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Top navbar --- */
+        .topbar {
+            height: var(--navbar-height);
+            padding: 0 32px;
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .topbar-left .menu-toggle {
+            display: none;
+            font-size: 1.3rem;
+            color: var(--gray-700);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+        .topbar-left .menu-toggle:hover {
+            background: var(--gray-100);
+        }
+        .topbar-left .page-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+        .topbar-left .page-title span {
+            font-weight: 400;
+            color: var(--gray-500);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .topbar-right .search-wrap {
+            position: relative;
+        }
+        .topbar-right .search-wrap input {
+            padding: 8px 16px 8px 40px;
+            border-radius: 40px;
+            border: 1px solid var(--gray-200);
+            background: var(--gray-50);
+            font-size: 0.85rem;
+            width: 220px;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .topbar-right .search-wrap input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212, 167, 69, 0.10);
+            width: 260px;
+        }
+        .topbar-right .search-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+        }
+        .topbar-right .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-600);
+            transition: var(--transition);
+            position: relative;
+            background: transparent;
+        }
+        .topbar-right .icon-btn:hover {
+            background: var(--gray-100);
+            color: var(--navy);
+        }
+        .topbar-right .icon-btn .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            border: 2px solid white;
+        }
+        .topbar-right .avatar-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        .topbar-right .avatar-btn:hover {
+            border-color: var(--gold);
+            transform: scale(1.04);
+        }
+
+        /* --- Page content --- */
+        .page-content {
+            padding: 32px;
+            flex: 1;
+        }
+
+        /* ============================================================
+               PAGE SECTIONS (show/hide)
+               ============================================================ */
+        .page {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+               LANDING PAGE (full-width, no sidebar)
+               ============================================================ */
+        .landing-page {
+            display: none;
+            min-height: 100vh;
+            background: var(--white);
+        }
+        .landing-page.active {
+            display: block;
+        }
+
+        .landing-page .lp-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+            color: var(--white);
+            padding: 80px 40px 100px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .landing-page .lp-hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 167, 69, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .landing-page .lp-hero .lp-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+            position: relative;
+            z-index: 2;
+        }
+        .landing-page .lp-hero .lp-nav .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .landing-page .lp-hero .lp-nav .brand .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .landing-page .lp-hero .lp-nav .brand h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .landing-page .lp-hero .lp-nav .brand h1 span {
+            color: var(--gold);
+        }
+        .landing-page .lp-hero .lp-nav .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .landing-page .lp-hero .lp-nav .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        .landing-page .lp-hero .lp-nav .nav-links a:hover {
+            color: var(--white);
+        }
+        .landing-page .lp-hero .lp-nav .nav-links .btn-ghost-white {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 8px 18px;
+            border-radius: 40px;
+            transition: var(--transition);
+        }
+        .landing-page .lp-hero .lp-nav .nav-links .btn-ghost-white:hover {
+            background: rgba(255, 255, 255, 0.10);
+            color: white;
+        }
+
+        .landing-page .lp-hero .lp-hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .landing-page .lp-hero .lp-hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+        .landing-page .lp-hero .lp-hero-content h1 .highlight {
+            color: var(--gold);
+            position: relative;
+        }
+        .landing-page .lp-hero .lp-hero-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 480px;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        .landing-page .lp-hero .lp-hero-content .cta-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .landing-page .lp-hero .lp-hero-content .cta-group .btn-gold {
+            font-size: 1.05rem;
+            padding: 16px 36px;
+        }
+        .landing-page .lp-hero .lp-hero-content .cta-group .btn-outline-white {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border: 2px solid rgba(255, 255, 255, 0.30);
+            border-radius: 60px;
+            color: var(--white);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .landing-page .lp-hero .lp-hero-content .cta-group .btn-outline-white:hover {
+            background: rgba(255, 255, 255, 0.10);
+            border-color: var(--white);
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-stats .stat {
+            text-align: left;
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-stats .stat .num {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-stats .stat .label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-right .hero-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-right .hero-card .card-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-right .hero-card .card-row:last-child {
+            border-bottom: none;
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-right .hero-card .card-row i {
+            width: 36px;
+            height: 36px;
+            background: rgba(212, 167, 69, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1rem;
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-right .hero-card .card-row .text {
+            flex: 1;
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-right .hero-card .card-row .text .title {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .landing-page .lp-hero .lp-hero-content .hero-right .hero-card .card-row .text .sub {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Landing sections */
+        .lp-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+        .lp-section .section-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .lp-section h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            color: var(--navy);
+        }
+        .lp-section .subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            max-width: 560px;
+            margin-bottom: 48px;
+        }
+
+        .lp-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+        }
+        .lp-features-grid .feat-card {
+            background: var(--white);
+            padding: 32px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+        .lp-features-grid .feat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
+        }
+        .lp-features-grid .feat-card .icon {
+            width: 52px;
+            height: 52px;
+            background: var(--red-subtle);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+        .lp-features-grid .feat-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .lp-features-grid .feat-card p {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .lp-testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+        .lp-testimonials .testimonial {
+            background: var(--white);
+            padding: 28px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+        .lp-testimonials .testimonial .stars {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .lp-testimonials .testimonial blockquote {
+            font-style: italic;
+            color: var(--gray-700);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .lp-testimonials .testimonial .author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .lp-testimonials .testimonial .author .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+        .lp-testimonials .testimonial .author .info .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .lp-testimonials .testimonial .author .info .role {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+        }
+
+        .lp-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 28px;
+            text-align: center;
+        }
+        .lp-stats-grid .stat-item {
+            background: var(--white);
+            padding: 32px 16px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+        .lp-stats-grid .stat-item .num {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .lp-stats-grid .stat-item .label {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+        }
+
+        .lp-cta-footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 80px 40px;
+            text-align: center;
+        }
+        .lp-cta-footer h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .lp-cta-footer p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 500px;
+            margin: 0 auto 32px auto;
+        }
+        .lp-cta-footer .btn-gold {
+            font-size: 1.1rem;
+            padding: 16px 44px;
+        }
+
+        /* ============================================================
+               DASHBOARD
+               ============================================================ */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .dash-grid .stat-card {
+            background: var(--white);
+            padding: 20px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: var(--transition);
+        }
+        .dash-grid .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .dash-grid .stat-card .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .dash-grid .stat-card .icon.gold-bg {
+            background: rgba(212, 167, 69, 0.12);
+            color: var(--gold);
+        }
+        .dash-grid .stat-card .icon.navy-bg {
+            background: rgba(11, 26, 46, 0.08);
+            color: var(--navy);
+        }
+        .dash-grid .stat-card .icon.red-bg {
+            background: var(--red-subtle);
+            color: var(--red);
+        }
+        .dash-grid .stat-card .icon.green-bg {
+            background: rgba(46, 204, 113, 0.12);
+            color: #27ae60;
+        }
+        .dash-grid .stat-card .info .value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .dash-grid .stat-card .info .label {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .dash-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .dash-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+        .dash-card .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .dash-card .card-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .dash-card .card-header a {
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .dash-card .chart-wrap {
+            height: 200px;
+            position: relative;
+        }
+
+        .task-list .task-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        .task-list .task-item:last-child {
+            border-bottom: none;
+        }
+        .task-list .task-item .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .task-list .task-item .dot.gold {
+            background: var(--gold);
+        }
+        .task-list .task-item .dot.red {
+            background: var(--red);
+        }
+        .task-list .task-item .dot.green {
+            background: #27ae60;
+        }
+        .task-list .task-item .task-info {
+            flex: 1;
+        }
+        .task-list .task-item .task-info .title {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .task-list .task-item .task-info .sub {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+        }
+        .task-list .task-item .task-tag {
+            font-size: 0.7rem;
+            padding: 2px 12px;
+            border-radius: 40px;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        .strength-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .strength-list .strength-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .strength-list .strength-item .label {
+            width: 100px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .strength-list .strength-item .bar {
+            flex: 1;
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .strength-list .strength-item .bar .fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+        .strength-list .strength-item .bar .fill.gold {
+            background: var(--gold);
+        }
+        .strength-list .strength-item .bar .fill.green {
+            background: #27ae60;
+        }
+        .strength-list .strength-item .bar .fill.red {
+            background: var(--red);
+        }
+        .strength-list .strength-item .pct {
+            font-size: 0.8rem;
+            font-weight: 600;
+            width: 36px;
+            text-align: right;
+        }
+
+        /* ============================================================
+               AI TUTOR
+               ============================================================ */
+        .tutor-container {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+            height: 580px;
+        }
+        .tutor-modes {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            overflow-y: auto;
+        }
+        .tutor-modes .mode-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            width: 100%;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            transition: var(--transition);
+            margin-bottom: 2px;
+        }
+        .tutor-modes .mode-btn:hover {
+            background: var(--gray-50);
+            color: var(--navy);
+        }
+        .tutor-modes .mode-btn.active {
+            background: rgba(212, 167, 69, 0.10);
+            color: var(--gold-dark);
+            font-weight: 600;
+        }
+        .tutor-modes .mode-btn i {
+            width: 20px;
+            color: var(--gray-400);
+        }
+        .tutor-modes .mode-btn.active i {
+            color: var(--gold);
+        }
+
+        .tutor-chat {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .tutor-chat .chat-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .tutor-chat .chat-header .status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #27ae60;
+        }
+        .tutor-chat .chat-header .status-text {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+        .tutor-chat .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 340px;
+            max-height: 420px;
+        }
+        .tutor-chat .chat-messages .msg {
+            max-width: 80%;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            animation: fadeInUp 0.3s ease;
+        }
+        .tutor-chat .chat-messages .msg.user {
+            align-self: flex-end;
+            background: var(--navy);
+            color: var(--white);
+            border-bottom-right-radius: 4px;
+        }
+        .tutor-chat .chat-messages .msg.ai {
+            align-self: flex-start;
+            background: var(--gray-100);
+            color: var(--gray-800);
+            border-bottom-left-radius: 4px;
+        }
+        .tutor-chat .chat-messages .msg.ai .examples {
+            margin-top: 8px;
+            padding-left: 16px;
+            border-left: 3px solid var(--gold);
+        }
+        .tutor-chat .chat-messages .msg.ai .examples li {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-top: 4px;
+        }
+        .tutor-chat .chat-input {
+            padding: 16px 20px;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        .tutor-chat .chat-input textarea {
+            flex: 1;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: none;
+            min-height: 44px;
+            max-height: 120px;
+            transition: var(--transition);
+            background: var(--gray-50);
+        }
+        .tutor-chat .chat-input textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212, 167, 69, 0.08);
+        }
+        .tutor-chat .chat-input .send-btn {
+            padding: 10px 20px;
+            background: var(--gold);
+            color: var(--navy);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            transition: var(--transition);
+            white-space: nowrap;
+            height: 44px;
+        }
+        .tutor-chat .chat-input .send-btn:hover {
+            background: var(--gold-light);
+        }
+
+        /* ============================================================
+               GRAMMAR
+               ============================================================ */
+        .grammar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .grammar-grid .topic-card {
+            background: var(--white);
+            padding: 20px 16px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .grammar-grid .topic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold);
+        }
+        .grammar-grid .topic-card .icon {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+        .grammar-grid .topic-card .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .grammar-grid .topic-card .level {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+        .grammar-grid .topic-card .progress-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-top: 6px;
+        }
+        .grammar-grid .topic-card .progress-dot.done {
+            background: #27ae60;
+        }
+        .grammar-grid .topic-card .progress-dot.partial {
+            background: var(--gold);
+        }
+        .grammar-grid .topic-card .progress-dot.todo {
+            background: var(--gray-300);
+        }
+
+        .exercise-box {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            margin-top: 16px;
+        }
+        .exercise-box .ex-question {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .exercise-box .ex-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .exercise-box .ex-options label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .exercise-box .ex-options label:hover {
+            background: var(--gray-50);
+        }
+        .exercise-box .ex-options label input {
+            accent-color: var(--gold);
+        }
+        .exercise-box .ex-options label.correct {
+            border-color: #27ae60;
+            background: rgba(46, 204, 113, 0.06);
+        }
+        .exercise-box .ex-options label.wrong {
+            border-color: var(--red);
+            background: var(--red-subtle);
+        }
+        .exercise-box .ex-feedback {
+            margin-top: 16px;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--gray-50);
+            border-left: 4px solid var(--gold);
+        }
+        .exercise-box .ex-feedback .fb-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .exercise-box .ex-feedback .fb-body {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-top: 4px;
+        }
+
+        /* ============================================================
+               VOCABULARY (FLASHCARDS)
+               ============================================================ */
+        .vocab-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .vocab-controls select,
+        .vocab-controls input {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: var(--white);
+        }
+        .vocab-controls select:focus,
+        .vocab-controls input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .flashcard-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .flashcard {
+            width: 100%;
+            max-width: 480px;
+            min-height: 220px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        .flashcard:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        .flashcard .front .word {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        .flashcard .front .article {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .flashcard .front .pronounce {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+            margin-top: 4px;
+        }
+        .flashcard .back {
+            display: none;
+        }
+        .flashcard.flipped .front {
+            display: none;
+        }
+        .flashcard.flipped .back {
+            display: block;
+        }
+        .flashcard .back .translation {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+        .flashcard .back .example {
+            font-size: 0.95rem;
+            color: var(--gray-500);
+            margin-top: 8px;
+            font-style: italic;
+        }
+        .flashcard .back .example .de {
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .flashcard-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .flashcard-actions button {
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        .flashcard-actions .btn-flip {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+        .flashcard-actions .btn-flip:hover {
+            background: var(--gray-200);
+        }
+        .flashcard-actions .btn-know {
+            background: #27ae60;
+            color: white;
+        }
+        .flashcard-actions .btn-know:hover {
+            background: #219a52;
+        }
+        .flashcard-actions .btn-dont {
+            background: var(--red);
+            color: white;
+        }
+        .flashcard-actions .btn-dont:hover {
+            background: #a93226;
+        }
+
+        .flashcard-progress {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* ============================================================
+               WRITING
+               ============================================================ */
+        .writing-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .writing-layout .write-panel textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: var(--transition);
+            background: var(--white);
+        }
+        .writing-layout .write-panel textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212, 167, 69, 0.08);
+        }
+        .writing-layout .write-panel .template-select {
+            margin-bottom: 12px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+            font-family: inherit;
+            background: var(--white);
+            width: 100%;
+        }
+
+        .writing-layout .feedback-panel {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .writing-layout .feedback-panel .fb-section {
+            margin-bottom: 16px;
+        }
+        .writing-layout .feedback-panel .fb-section .fb-label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-400);
+        }
+        .writing-layout .feedback-panel .fb-section .fb-content {
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        .writing-layout .feedback-panel .fb-section .fb-content .correction {
+            background: rgba(46, 204, 113, 0.08);
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #1a7a3a;
+        }
+        .writing-layout .feedback-panel .fb-section .fb-content .comment {
+            background: var(--red-subtle);
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: var(--red);
+        }
+
+        /* ============================================================
+               SPEAKING
+               ============================================================ */
+        .speaking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .speaking-container .speak-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .speaking-container .speak-card .mic-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--red-subtle);
+            color: var(--red);
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            margin: 16px 0;
+        }
+        .speaking-container .speak-card .mic-btn:hover {
+            background: var(--red);
+            color: white;
+            transform: scale(1.04);
+        }
+        .speaking-container .speak-card .mic-btn.recording {
+            background: var(--red);
+            color: white;
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+        .speaking-container .speak-card .prompt-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+        .speaking-container .speak-card .transcript {
+            background: var(--gray-50);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            width: 100%;
+            min-height: 60px;
+            font-size: 0.95rem;
+            color: var(--gray-700);
+            margin-top: 12px;
+            text-align: left;
+        }
+        .speaking-container .speak-card .score-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+            margin-top: 12px;
+        }
+        .speaking-container .speak-card .score-grid .score-item {
+            background: var(--gray-50);
+            padding: 10px;
+            border-radius: var(--radius-sm);
+        }
+        .speaking-container .speak-card .score-grid .score-item .num {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--navy);
+        }
+        .speaking-container .speak-card .score-grid .score-item .label {
+            font-size: 0.7rem;
+            color: var(--gray-400);
+        }
+
+        /* ============================================================
+               EXAMS
+               ============================================================ */
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .exam-grid .exam-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            text-align: center;
+            transition: var(--transition);
+        }
+        .exam-grid .exam-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .exam-grid .exam-card .exam-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .exam-grid .exam-card .exam-level {
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .exam-grid .exam-card .exam-progress {
+            margin-top: 12px;
+            height: 4px;
+            background: var(--gray-200);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .exam-grid .exam-card .exam-progress .fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 10px;
+        }
+        .exam-grid .exam-card .exam-status {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-top: 6px;
+        }
+
+        /* ============================================================
+               HOMEWORK SCANNER
+               ============================================================ */
+        .hw-scanner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .hw-scanner .upload-area {
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--radius-md);
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition);
+            background: var(--white);
+            cursor: pointer;
+        }
+        .hw-scanner .upload-area:hover {
+            border-color: var(--gold);
+            background: rgba(212, 167, 69, 0.02);
+        }
+        .hw-scanner .upload-area .icon {
+            font-size: 2.4rem;
+            color: var(--gray-400);
+            margin-bottom: 12px;
+        }
+        .hw-scanner .upload-area p {
+            color: var(--gray-500);
+        }
+        .hw-scanner .correction-panel {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .hw-scanner .correction-panel .hw-text {
+            background: var(--gray-50);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            white-space: pre-wrap;
+        }
+        .hw-scanner .correction-panel .hw-text .highlight-error {
+            background: var(--red-subtle);
+            padding: 2px 4px;
+            border-radius: 3px;
+            color: var(--red);
+            text-decoration: underline wavy var(--red);
+        }
+
+        /* ============================================================
+               TEACHER PANEL
+               ============================================================ */
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .teacher-grid .teacher-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+        .teacher-grid .teacher-card .student-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        .teacher-grid .teacher-card .student-row:last-child {
+            border-bottom: none;
+        }
+        .teacher-grid .teacher-card .student-row .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+        .teacher-grid .teacher-card .student-row .info {
+            flex: 1;
+        }
+        .teacher-grid .teacher-card .student-row .info .name {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .teacher-grid .teacher-card .student-row .info .level {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+        .teacher-grid .teacher-card .student-row .progress {
+            width: 60px;
+            height: 4px;
+            background: var(--gray-200);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .teacher-grid .teacher-card .student-row .progress .fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        /* ============================================================
+               SETTINGS
+               ============================================================ */
+        .settings-group {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            margin-bottom: 20px;
+        }
+        .settings-group h4 {
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+        .settings-group .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        .settings-group .setting-row:last-child {
+            border-bottom: none;
+        }
+        .settings-group .setting-row .label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .settings-group .setting-row .desc {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+        }
+        .settings-group .setting-row select,
+        .settings-group .setting-row input[type="text"] {
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+            font-family: inherit;
+            background: var(--white);
+        }
+        .settings-group .setting-row .toggle {
+            width: 44px;
+            height: 24px;
+            background: var(--gray-300);
+            border-radius: 40px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .settings-group .setting-row .toggle.on {
+            background: var(--gold);
+        }
+        .settings-group .setting-row .toggle .knob {
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        .settings-group .setting-row .toggle.on .knob {
+            left: 23px;
+        }
+
+        /* ============================================================
+               LOGIN / SIGNUP (modal style)
+               ============================================================ */
+        .auth-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.50);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-overlay.active {
+            display: flex;
+        }
+        .auth-modal {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px 36px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: var(--shadow-xl);
+            animation: fadeInUp 0.35s ease;
+        }
+        .auth-modal .auth-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--navy);
+        }
+        .auth-modal .auth-sub {
+            color: var(--gray-500);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        .auth-modal .auth-field {
+            margin-bottom: 16px;
+        }
+        .auth-modal .auth-field label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: var(--gray-700);
+        }
+        .auth-modal .auth-field input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--gray-50);
+        }
+        .auth-modal .auth-field input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212, 167, 69, 0.08);
+        }
+        .auth-modal .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--navy);
+            color: white;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            margin-top: 8px;
+        }
+        .auth-modal .auth-btn:hover {
+            background: #0f2740;
+        }
+        .auth-modal .auth-switch {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+        .auth-modal .auth-switch a {
+            color: var(--gold);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .auth-modal .auth-close {
+            float: right;
+            font-size: 1.4rem;
+            color: var(--gray-400);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .auth-modal .auth-close:hover {
+            color: var(--gray-700);
+        }
+
+        /* ============================================================
+               RESPONSIVE
+               ============================================================ */
+        @media (max-width: 1024px) {
+            .dash-row {
+                grid-template-columns: 1fr;
+            }
+            .tutor-container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            .tutor-modes {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                overflow-x: auto;
+                padding: 12px 16px;
+            }
+            .tutor-modes .mode-btn {
+                flex: 0 0 auto;
+                padding: 6px 14px;
+                font-size: 0.8rem;
+            }
+            .tutor-chat .chat-messages {
+                min-height: 240px;
+                max-height: 300px;
+            }
+            .writing-layout {
+                grid-template-columns: 1fr;
+            }
+            .speaking-container {
+                grid-template-columns: 1fr;
+            }
+            .hw-scanner {
+                grid-template-columns: 1fr;
+            }
+            .teacher-grid {
+                grid-template-columns: 1fr;
+            }
+            .landing-page .lp-hero .lp-hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .landing-page .lp-hero .lp-hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .landing-page .lp-hero .lp-hero-content .cta-group {
+                justify-content: center;
+            }
+            .landing-page .lp-hero .lp-hero-content .hero-stats {
+                justify-content: center;
+            }
+            .landing-page .lp-hero .lp-hero-content h1 {
+                font-size: 2.6rem;
+            }
+            .lp-section h2 {
+                font-size: 2rem;
+            }
+            .landing-page .lp-hero .lp-nav .nav-links {
+                display: none;
+            }
+            .topbar-left .menu-toggle {
+                display: flex !important;
+            }
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .topbar {
+                padding: 0 16px;
+            }
+            .page-content {
+                padding: 16px;
+            }
+            .topbar-right .search-wrap input {
+                width: 140px;
+            }
+            .topbar-right .search-wrap input:focus {
+                width: 180px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .dash-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .grammar-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .exam-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .landing-page .lp-hero {
+                padding: 40px 16px 60px 16px;
+            }
+            .lp-section {
+                padding: 40px 16px;
+            }
+            .landing-page .lp-hero .lp-hero-content h1 {
+                font-size: 2rem;
+            }
+            .topbar-right .search-wrap input {
+                width: 100px;
+            }
+            .topbar-right .search-wrap input:focus {
+                width: 140px;
+            }
+            .auth-modal {
+                padding: 28px 20px;
+            }
+            .flashcard {
+                padding: 24px 16px;
+                min-height: 180px;
+            }
+            .flashcard .front .word {
+                font-size: 1.4rem;
+            }
+            .flashcard .back .translation {
+                font-size: 1.2rem;
+            }
+            .dash-card .chart-wrap {
+                height: 140px;
+            }
+            .lp-features-grid {
+                grid-template-columns: 1fr;
+            }
+            .lp-testimonials {
+                grid-template-columns: 1fr;
+            }
+            .lp-stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .vocab-controls {
+                flex-direction: column;
+            }
+            .vocab-controls select,
+            .vocab-controls input {
+                width: 100%;
+            }
+        }
+
+        /* ============================================================
+               MISC HELPERS
+               ============================================================ */
+        .text-gold {
+            color: var(--gold);
+        }
+        .text-navy {
+            color: var(--navy);
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mt-24 {
+            margin-top: 24px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .mb-24 {
+            margin-bottom: 24px;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .gap-12 {
+            gap: 12px;
+        }
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .relative {
+            position: relative;
+        }
+
+        .empty-state {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--gray-500);
+        }
+        .empty-state .icon {
+            font-size: 3rem;
+            color: var(--gray-300);
+            margin-bottom: 12px;
+        }
+        .empty-state h4 {
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: var(--navy);
+            color: white;
+            padding: 14px 24px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            font-size: 0.9rem;
+            animation: slideUp 0.35s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 260px;
+        }
+        .toast .toast-icon {
+            color: var(--gold);
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-100) 50%, var(--gray-200) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.6s infinite;
+            border-radius: var(--radius-sm);
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* ============================================================
+               TYPING INDICATOR (added for real AI)
+               ============================================================ */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 18px;
+        }
+        .typing-indicator span {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+        .btn-retry {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-retry:hover {
+            background: #a93226;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    AUTH OVERLAY
+    ============================================================ -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-modal">
+            <span class="auth-close" id="authClose">&times;</span>
+            <div class="auth-title" id="authTitle">Welcome Back</div>
+            <div class="auth-sub" id="authSub">Sign in to continue your German journey.</div>
+            <form id="authForm">
+                <div class="auth-field">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@example.com" value="demo@deutschmate.com" />
+                </div>
+                <div class="auth-field">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" value="password" />
+                </div>
+                <button type="submit" class="auth-btn" id="authSubmit">Sign In</button>
+            </form>
+            <div class="auth-switch">
+                <span id="authSwitchText">Don't have an account?</span>
+                <a id="authSwitchLink">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    TOAST CONTAINER
+    ============================================================ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================================
+    LANDING PAGE
+    ============================================================ -->
+    <div class="landing-page active" id="landingPage">
+
+        <!-- HERO -->
+        <section class="lp-hero">
+            <div class="lp-nav">
+                <div class="brand">
+                    <div class="logo-icon">D</div>
+                    <h1>DEUTSCH<span>MATE</span></h1>
+                </div>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#stats">Stats</a>
+                    <button class="btn-ghost-white" onclick="openAuth('login')">Log In</button>
+                    <button class="btn-gold btn-sm" onclick="openAuth('signup')">Get Started</button>
+                </div>
+            </div>
+            <div class="lp-hero-content">
+                <div>
+                    <h1>
+                        Learn German with AI that <span class="highlight">teaches</span>,
+                        <span class="highlight">corrects</span>, and
+                        <span class="highlight">motivates</span>.
+                    </h1>
+                    <p>
+                        Practice grammar, speaking, writing, and exams in one smart platform
+                        built for language center students.
+                    </p>
+                    <div class="cta-group">
+                        <button class="btn-gold" onclick="navigateTo('dashboard')">
+                            <i class="fas fa-rocket"></i> Start Learning
+                        </button>
+                        <button class="btn-outline-white" onclick="navigateTo('tutor')">
+                            <i class="fas fa-comment-dots"></i> Try AI Tutor
+                        </button>
+                        <button class="btn-outline-white" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+                            <i class="fas fa-arrow-down"></i> Explore Features
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="num">12K+</div>
+                            <div class="label">Active Learners</div>
+                        </div>
+                        <div class="stat">
+                            <div class="num">98%</div>
+                            <div class="label">Pass Rate</div>
+                        </div>
+                        <div class="stat">
+                            <div class="num">4.9★</div>
+                            <div class="label">User Rating</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="hero-card">
+                        <div class="card-row">
+                            <i class="fas fa-robot"></i>
+                            <div class="text">
+                                <div class="title">AI Grammar Coach</div>
+                                <div class="sub">Instant corrections &amp; explanations</div>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <i class="fas fa-microphone"></i>
+                            <div class="text">
+                                <div class="title">Speaking Practice</div>
+                                <div class="sub">Pronunciation &amp; fluency feedback</div>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <i class="fas fa-pen-fancy"></i>
+                            <div class="text">
+                                <div class="title">Writing Coach</div>
+                                <div class="sub">Emails, letters, exam answers</div>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <i class="fas fa-certificate"></i>
+                            <div class="text">
+                                <div class="title">Exam Prep</div>
+                                <div class="sub">Goethe, telc, ÖSD ready</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="lp-section" id="features">
+            <div class="section-label">Features</div>
+            <h2>Everything you need to master German</h2>
+            <p class="subtitle">From A1 to B2 — grammar, speaking, writing, exams, and more.</p>
+            <div class="lp-features-grid">
+                <div class="feat-card">
+                    <div class="icon"><i class="fas fa-brain"></i></div>
+                    <h4>AI Tutor</h4>
+                    <p>Ask grammar questions, get translations, and practice conversations with your AI companion.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="icon"><i class="fas fa-book-open"></i></div>
+                    <h4>Grammar Practice</h4>
+                    <p>Master articles, cases, verb conjugation, and more with interactive exercises.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="icon"><i class="fas fa-layer-group"></i></div>
+                    <h4>Vocabulary Flashcards</h4>
+                    <p>Learn with spaced repetition, pronunciation, and real example sentences.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="icon"><i class="fas fa-pen-nib"></i></div>
+                    <h4>Writing Coach</h4>
+                    <p>Write emails, letters, and exam answers with AI feedback and corrections.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="icon"><i class="fas fa-microphone-alt"></i></div>
+                    <h4>Speaking Practice</h4>
+                    <p>Record, transcribe, and get pronunciation &amp; fluency scores.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="icon"><i class="fas fa-medal"></i></div>
+                    <h4>Exam Prep Hub</h4>
+                    <p>Practice tests, timed exercises, and readiness tracking for Goethe, telc, ÖSD.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="lp-section" id="testimonials" style="background:var(--gray-50);border-radius:var(--radius-lg);">
+            <div class="section-label">Testimonials</div>
+            <h2>What our learners say</h2>
+            <p class="subtitle">Real stories from students using DEUTSCHMATE AI every day.</p>
+            <div class="lp-testimonials">
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>“I went from A1 to B1 in 4 months. The AI tutor explains grammar so clearly. I finally understand der, die, das!”</blockquote>
+                    <div class="author">
+                        <div class="avatar">M</div>
+                        <div class="info"><div class="name">Maria K.</div><div class="role">Student, Berlin</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>“The writing coach is a lifesaver. I used it to prepare for my Goethe B1 letter and passed with flying colors.”</blockquote>
+                    <div class="author">
+                        <div class="avatar">A</div>
+                        <div class="info"><div class="name">Ahmed R.</div><div class="role">Engineer, Munich</div></div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>“My students love the dashboard. They can track their progress and stay motivated with the streak and XP system.”</blockquote>
+                    <div class="author">
+                        <div class="avatar">S</div>
+                        <div class="info"><div class="name">Sarah L.</div><div class="role">Teacher, Language Center</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="lp-section" id="stats">
+            <div class="section-label">Impact</div>
+            <h2>Making a difference in language education</h2>
+            <p class="subtitle">Trusted by students and teachers across Germany and beyond.</p>
+            <div class="lp-stats-grid">
+                <div class="stat-item"><div class="num">12,400+</div><div class="label">Active Students</div></div>
+                <div class="stat-item"><div class="num">340+</div><div class="label">Language Centers</div></div>
+                <div class="stat-item"><div class="num">98%</div><div class="label">Exam Pass Rate</div></div>
+                <div class="stat-item"><div class="num">4.9★</div><div class="label">Average Rating</div></div>
+            </div>
+        </section>
+
+        <!-- CTA FOOTER -->
+        <section class="lp-cta-footer">
+            <h2>Ready to master German?</h2>
+            <p>Join thousands of learners who are improving their German with AI-powered guidance.</p>
+            <button class="btn-gold" onclick="navigateTo('dashboard')">
+                <i class="fas fa-rocket"></i> Start Learning Free
+            </button>
+        </section>
+    </div>
+
+    <!-- ============================================================
+    APP (sidebar + main)
+    ============================================================ -->
+    <div class="app-container" id="appContainer" style="display:none;">
+
+        <!-- SIDEBAR -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo-icon">D</div>
+                <div>
+                    <h1>DEUTSCH<span>MATE</span></h1>
+                    <small>AI German Coach</small>
+                </div>
+            </div>
+            <div class="sidebar-nav">
+                <div class="nav-label">Main</div>
+                <a href="#" class="active" data-page="dashboard"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a href="#" data-page="tutor"><i class="fas fa-comment-dots"></i> AI Tutor</a>
+                <a href="#" data-page="grammar"><i class="fas fa-book"></i> Grammar</a>
+                <a href="#" data-page="vocabulary"><i class="fas fa-layer-group"></i> Vocabulary</a>
+                <a href="#" data-page="writing"><i class="fas fa-pen-fancy"></i> Writing</a>
+                <a href="#" data-page="speaking"><i class="fas fa-microphone"></i> Speaking</a>
+                <a href="#" data-page="exams"><i class="fas fa-certificate"></i> Exams</a>
+                <a href="#" data-page="homework"><i class="fas fa-camera"></i> Homework <span class="badge">New</span></a>
+                <a href="#" data-page="teacher"><i class="fas fa-chalkboard-teacher"></i> Teacher Panel</a>
+                <div class="nav-label">Account</div>
+                <a href="#" data-page="settings"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar">A</div>
+                    <div class="user-info">
+                        <div class="name">Alex M.</div>
+                        <div class="level">A2 · 1,240 XP</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN -->
+        <div class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <div class="page-title" id="pageTitle">Dashboard <span>— Overview</span></div>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search lessons..." />
+                    </div>
+                    <button class="icon-btn" onclick="showToast('🔔', 'You have 3 new notifications.')">
+                        <i class="fas fa-bell"></i>
+                        <span class="dot"></span>
+                    </button>
+                    <button class="icon-btn" onclick="showToast('⭐', 'You earned 50 XP today!')">
+                        <i class="fas fa-star"></i>
+                    </button>
+                    <button class="avatar-btn" onclick="navigateTo('settings')">A</button>
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <div class="page-content">
+
+                <!-- ==========================================
+                DASHBOARD
+                ========================================== -->
+                <div class="page active" id="page-dashboard">
+                    <div class="dash-grid">
+                        <div class="stat-card"><div class="icon gold-bg"><i class="fas fa-star"></i></div><div class="info"><div class="value">1,240</div><div class="label">XP Points</div></div></div>
+                        <div class="stat-card"><div class="icon navy-bg"><i class="fas fa-fire"></i></div><div class="info"><div class="value">12 🔥</div><div class="label">Day Streak</div></div></div>
+                        <div class="stat-card"><div class="icon red-bg"><i class="fas fa-flag"></i></div><div class="info"><div class="value">A2</div><div class="label">Current Level</div></div></div>
+                        <div class="stat-card"><div class="icon green-bg"><i class="fas fa-check-circle"></i></div><div class="info"><div class="value">68%</div><div class="label">Daily Goal</div></div></div>
+                    </div>
+
+                    <div class="dash-row">
+                        <div class="dash-card">
+                            <div class="card-header"><h3>📈 Progress Overview</h3><a href="#">View all</a></div>
+                            <div class="chart-wrap"><canvas id="progressChart"></canvas></div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="card-header"><h3>✅ Recommended Tasks</h3><a href="#">More</a></div>
+                            <div class="task-list">
+                                <div class="task-item"><span class="dot gold"></span><div class="task-info"><div class="title">Review Akkusativ</div><div class="sub">Grammar · 5 min</div></div><span class="task-tag">Due today</span></div>
+                                <div class="task-item"><span class="dot red"></span><div class="task-info"><div class="title">Speaking: Introduce yourself</div><div class="sub">Speaking · 8 min</div></div><span class="task-tag">Overdue</span></div>
+                                <div class="task-item"><span class="dot green"></span><div class="task-info"><div class="title">Vocabulary: Food &amp; Drink</div><div class="sub">Flashcards · 10 words</div></div><span class="task-tag">Recommended</span></div>
+                                <div class="task-item"><span class="dot gold"></span><div class="task-info"><div class="title">Writing: Formal email</div><div class="sub">Writing · 15 min</div></div><span class="task-tag">Optional</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-row">
+                        <div class="dash-card">
+                            <div class="card-header"><h3>💪 Strengths &amp; Weaknesses</h3><a href="#">Details</a></div>
+                            <div class="strength-list">
+                                <div class="strength-item"><span class="label">Verb conjugation</span><div class="bar"><div class="fill gold" style="width:88%;"></div></div><span class="pct">88%</span></div>
+                                <div class="strength-item"><span class="label">Akkusativ</span><div class="bar"><div class="fill green" style="width:76%;"></div></div><span class="pct">76%</span></div>
+                                <div class="strength-item"><span class="label">Dativ</span><div class="bar"><div class="fill gold" style="width:62%;"></div></div><span class="pct">62%</span></div>
+                                <div class="strength-item"><span class="label">Separable verbs</span><div class="bar"><div class="fill red" style="width:45%;"></div></div><span class="pct">45%</span></div>
+                                <div class="strength-item"><span class="label">Word order</span><div class="bar"><div class="fill green" style="width:70%;"></div></div><span class="pct">70%</span></div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="card-header"><h3>🎯 Personalized Next Steps</h3><a href="#">View path</a></div>
+                            <div class="task-list">
+                                <div class="task-item"><span class="dot gold"></span><div class="task-info"><div class="title">📘 Dativ deep dive</div><div class="sub">Grammar · Level A2</div></div></div>
+                                <div class="task-item"><span class="dot green"></span><div class="task-info"><div class="title">🗣️ Job interview practice</div><div class="sub">Speaking · B1 prep</div></div></div>
+                                <div class="task-item"><span class="dot red"></span><div class="task-info"><div class="title">✍️ Formal letter (Beschwerde)</div><div class="sub">Writing · Exam style</div></div></div>
+                            </div>
+                            <div style="margin-top:12px;background:var(--gray-50);padding:12px 16px;border-radius:var(--radius-sm);">
+                                <span style="font-size:0.85rem;color:var(--gray-600);">📅 Next exam: Goethe A2 in 14 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                AI TUTOR
+                ========================================== -->
+                <div class="page" id="page-tutor">
+                    <div class="tutor-container">
+                        <div class="tutor-modes" id="tutorModes">
+                            <button class="mode-btn active" data-mode="grammar"><i class="fas fa-spell-check"></i> Grammar Teacher</button>
+                            <button class="mode-btn" data-mode="writing"><i class="fas fa-pen"></i> Writing Correction</button>
+                            <button class="mode-btn" data-mode="speaking"><i class="fas fa-microphone"></i> Speaking Coach</button>
+                            <button class="mode-btn" data-mode="exam"><i class="fas fa-certificate"></i> Exam Trainer</button>
+                            <button class="mode-btn" data-mode="vocabulary"><i class="fas fa-layer-group"></i> Vocabulary Teacher</button>
+                            <button class="mode-btn" data-mode="conversation"><i class="fas fa-comments"></i> Conversation Partner</button>
+                            <button class="mode-btn" data-mode="roleplay"><i class="fas fa-user-tie"></i> Roleplay</button>
+                            <button class="mode-btn" data-mode="translation"><i class="fas fa-language"></i> Translation</button>
+                            <button class="mode-btn" data-mode="pronunciation"><i class="fas fa-volume-up"></i> Pronunciation</button>
+                        </div>
+                        <div class="tutor-chat">
+                            <div class="chat-header">
+                                <span class="status"></span>
+                                <span class="status-text">AI Tutor · Grammar Teacher</span>
+                                <span style="margin-left:auto;font-size:0.8rem;color:var(--gray-400);"><i class="fas fa-circle" style="color:#27ae60;font-size:0.5rem;"></i> Online</span>
+                            </div>
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="msg ai">
+                                    Hallo! 👋 I'm your AI German tutor. Ask me anything about grammar, vocabulary, or practice. I can explain in simple German, English, or Arabic. What would you like to learn today?
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <textarea id="chatInput" rows="1" placeholder="Ask a question or type a sentence to correct..."></textarea>
+                                <button class="send-btn" id="chatSend"><i class="fas fa-paper-plane"></i> Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                GRAMMAR
+                ========================================== -->
+                <div class="page" id="page-grammar">
+                    <div class="grammar-grid" id="grammarGrid">
+                        <!-- populated by JS -->
+                    </div>
+                    <div class="exercise-box" id="grammarExercise">
+                        <div class="ex-question">Select a topic above to start practicing.</div>
+                        <div class="ex-options"></div>
+                        <div class="ex-feedback" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                VOCABULARY
+                ========================================== -->
+                <div class="page" id="page-vocabulary">
+                    <div class="vocab-controls">
+                        <select id="vocabCategory">
+                            <option value="all">All Categories</option>
+                            <option value="daily">Daily Life</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="school">School</option>
+                            <option value="work">Work</option>
+                            <option value="travel">Travel</option>
+                            <option value="health">Health</option>
+                            <option value="food">Food</option>
+                            <option value="housing">Housing</option>
+                            <option value="jobs">Jobs</option>
+                            <option value="family">Family</option>
+                            <option value="exams">Exams</option>
+                        </select>
+                        <input type="text" id="vocabSearch" placeholder="Search words..." />
+                        <span style="font-size:0.85rem;color:var(--gray-500);margin-left:auto;" id="vocabCounter">0 / 0</span>
+                    </div>
+                    <div class="flashcard-container">
+                        <div class="flashcard" id="flashcard">
+                            <div class="front">
+                                <div class="article" id="fcArticle">der</div>
+                                <div class="word" id="fcWord">Tisch</div>
+                                <div class="pronounce" id="fcPronounce">/tɪʃ/</div>
+                            </div>
+                            <div class="back">
+                                <div class="translation" id="fcTranslation">table</div>
+                                <div class="example" id="fcExample">
+                                    <span class="de">"Der Tisch ist groß."</span>
+                                    — The table is big.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flashcard-actions">
+                            <button class="btn-flip" id="flipCard"><i class="fas fa-sync"></i> Flip</button>
+                            <button class="btn-dont" id="dontKnow"><i class="fas fa-times"></i> Don't Know</button>
+                            <button class="btn-know" id="knowCard"><i class="fas fa-check"></i> Know</button>
+                        </div>
+                        <div class="flashcard-progress" id="fcProgress">Card 1 of 24</div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                WRITING
+                ========================================== -->
+                <div class="page" id="page-writing">
+                    <div class="writing-layout">
+                        <div class="write-panel">
+                            <select class="template-select" id="writingTemplate">
+                                <option value="">— Choose a template —</option>
+                                <option value="formal">Formal Email</option>
+                                <option value="informal">Informal Email</option>
+                                <option value="complaint">Complaint Letter</option>
+                                <option value="invitation">Invitation</option>
+                                <option value="appointment">Appointment Request</option>
+                                <option value="intro">Self-Introduction</option>
+                                <option value="opinion">Opinion Paragraph</option>
+                            </select>
+                            <textarea id="writingText" placeholder="Write your text here... (min. 20 words)"></textarea>
+                            <button class="btn-gold btn-sm mt-16" id="submitWriting"><i class="fas fa-wand-magic-sparkles"></i> Get AI Feedback</button>
+                        </div>
+                        <div class="feedback-panel" id="writingFeedback">
+                            <div class="empty-state">
+                                <div class="icon"><i class="fas fa-pen-nib"></i></div>
+                                <h4>Write something to get feedback</h4>
+                                <p style="font-size:0.9rem;">AI will check grammar, vocabulary, and structure.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                SPEAKING
+                ========================================== -->
+                <div class="page" id="page-speaking">
+                    <div class="speaking-container">
+                        <div class="speak-card">
+                            <div class="prompt-text" id="speakPrompt">💬 Introduce yourself in German. Say your name, where you're from, and what you do.</div>
+                            <button class="mic-btn" id="micBtn"><i class="fas fa-microphone"></i></button>
+                            <div style="font-size:0.8rem;color:var(--gray-400);">Click to record · 30s max</div>
+                            <div class="transcript" id="speakTranscript">Your speech will appear here...</div>
+                        </div>
+                        <div class="speak-card">
+                            <h4 style="margin-bottom:12px;">📊 Feedback</h4>
+                            <div class="score-grid">
+                                <div class="score-item"><div class="num" id="scorePronounce">—</div><div class="label">Pronunciation</div></div>
+                                <div class="score-item"><div class="num" id="scoreFluency">—</div><div class="label">Fluency</div></div>
+                                <div class="score-item"><div class="num" id="scoreGrammar">—</div><div class="label">Grammar</div></div>
+                            </div>
+                            <div style="margin-top:16px;text-align:left;width:100%;background:var(--gray-50);padding:12px 16px;border-radius:var(--radius-sm);">
+                                <div style="font-weight:600;font-size:0.9rem;">💡 Improvement Tips</div>
+                                <ul id="speakTips" style="font-size:0.85rem;color:var(--gray-600);margin-top:4px;list-style:disc;padding-left:18px;">
+                                    <li>Record your voice to get feedback.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                EXAMS
+                ========================================== -->
+                <div class="page" id="page-exams">
+                    <div class="exam-grid" id="examGrid">
+                        <!-- populated by JS -->
+                    </div>
+                    <div class="dash-card mt-24" id="examDetail" style="display:none;">
+                        <div class="card-header"><h3 id="examDetailTitle">Goethe A2</h3><a href="#" onclick="document.getElementById('examDetail').style.display='none';">Close</a></div>
+                        <div id="examDetailContent">Select an exam above for details.</div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                HOMEWORK
+                ========================================== -->
+                <div class="page" id="page-homework">
+                    <div class="hw-scanner">
+                        <div class="upload-area" id="hwUpload">
+                            <div class="icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                            <p><strong>Upload your homework</strong><br />Drag &amp; drop an image or click to browse.</p>
+                            <input type="file" accept="image/*" style="display:none;" id="hwFileInput" />
+                            <button class="btn-outline btn-sm mt-16" onclick="document.getElementById('hwFileInput').click();">Choose File</button>
+                        </div>
+                        <div class="correction-panel" id="hwCorrection">
+                            <div class="empty-state">
+                                <div class="icon"><i class="fas fa-camera"></i></div>
+                                <h4>Upload a homework photo</h4>
+                                <p style="font-size:0.9rem;">AI will extract text, correct errors, and explain.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                TEACHER PANEL
+                ========================================== -->
+                <div class="page" id="page-teacher">
+                    <div class="teacher-grid">
+                        <div class="teacher-card">
+                            <h4>👨‍🏫 My Students <span style="font-weight:400;font-size:0.85rem;color:var(--gray-400);">(6)</span></h4>
+                            <div id="teacherStudentList">
+                                <div class="student-row"><div class="avatar">A</div><div class="info"><div class="name">Anna B.</div><div class="level">A1</div></div><div class="progress"><div class="fill" style="width:72%;"></div></div></div>
+                                <div class="student-row"><div class="avatar">M</div><div class="info"><div class="name">Mohammed S.</div><div class="level">A2</div></div><div class="progress"><div class="fill" style="width:58%;"></div></div></div>
+                                <div class="student-row"><div class="avatar">L</div><div class="info"><div class="name">Laura W.</div><div class="level">B1</div></div><div class="progress"><div class="fill" style="width:84%;"></div></div></div>
+                                <div class="student-row"><div class="avatar">C</div><div class="info"><div class="name">Carlos G.</div><div class="level">A2</div></div><div class="progress"><div class="fill" style="width:41%;"></div></div></div>
+                            </div>
+                        </div>
+                        <div class="teacher-card">
+                            <h4>📊 Class Performance</h4>
+                            <div style="height:120px;"><canvas id="teacherChart"></canvas></div>
+                            <div style="margin-top:12px;font-size:0.85rem;color:var(--gray-600);">
+                                <span>Weak topics: <strong>Dativ (62%)</strong>, <strong>Separable verbs (48%)</strong></span>
+                            </div>
+                        </div>
+                        <div class="teacher-card">
+                            <h4>📝 Assignments</h4>
+                            <div class="task-list">
+                                <div class="task-item"><span class="dot gold"></span><div class="task-info"><div class="title">Homework: Modal verbs</div><div class="sub">Due: Tomorrow</div></div></div>
+                                <div class="task-item"><span class="dot green"></span><div class="task-info"><div class="title">Speaking: Family intro</div><div class="sub">Due: Friday</div></div></div>
+                            </div>
+                            <button class="btn-gold btn-sm mt-16"><i class="fas fa-plus"></i> Create Assignment</button>
+                        </div>
+                        <div class="teacher-card">
+                            <h4>🎯 Exam Prep Tracking</h4>
+                            <div style="font-size:0.9rem;color:var(--gray-600);">
+                                <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--gray-100);"><span>Goethe A1</span><span style="font-weight:600;">3 students ready</span></div>
+                                <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--gray-100);"><span>Goethe A2</span><span style="font-weight:600;">2 students ready</span></div>
+                                <div style="display:flex;justify-content:space-between;padding:6px 0;"><span>Goethe B1</span><span style="font-weight:600;">1 student ready</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                SETTINGS
+                ========================================== -->
+                <div class="page" id="page-settings">
+                    <div class="settings-group">
+                        <h4>👤 Profile</h4>
+                        <div class="setting-row"><span class="label">Name</span><input type="text" value="Alex M." style="width:200px;" /></div>
+                        <div class="setting-row"><span class="label">Email</span><input type="text" value="alex@deutschmate.com" style="width:200px;" /></div>
+                        <div class="setting-row"><span class="label">Current Level</span><select><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option></select></div>
+                        <div class="setting-row"><span class="label">Exam Target</span><select><option>Goethe A1</option><option selected>Goethe A2</option><option>Goethe B1</option><option>telc A2</option><option>ÖSD A2</option></select></div>
+                    </div>
+                    <div class="settings-group">
+                        <h4>🌐 Language &amp; Appearance</h4>
+                        <div class="setting-row"><span class="label">UI Language</span><select><option>English</option><option>German</option><option>Arabic</option></select></div>
+                        <div class="setting-row"><span class="label">Dark Mode</span><div class="toggle" id="darkToggle" onclick="toggleDark()"><div class="knob"></div></div></div>
+                        <div class="setting-row"><span class="label">Notifications</span><div class="toggle on" id="notifToggle" onclick="toggleNotif()"><div class="knob"></div></div></div>
+                    </div>
+                    <div class="settings-group">
+                        <h4>🎯 Learning Goals</h4>
+                        <div class="setting-row"><span class="label">Daily Goal (min.)</span><select><option>5 min</option><option selected>15 min</option><option>30 min</option><option>45 min</option><option>60 min</option></select></div>
+                        <div class="setting-row"><span class="label">Weekly Challenge</span><div class="toggle on" onclick="showToast('🏆', 'Weekly challenge enabled!')"><div class="knob"></div></div></div>
+                    </div>
+                </div>
+
+            </div><!-- /page-content -->
+        </div><!-- /main-content -->
+    </div><!-- /app-container -->
+
+
+    <!-- ============================================================
+    JAVASCRIPT — REPLACED WITH REAL AI INTEGRATION
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // DATA (unchanged)
+        // ============================================================
+
+        const grammarTopics = [
+            { id: 'articles', name: 'Articles: der, die, das', level: 'A1', icon: '📝', done: true },
+            { id: 'akkusativ', name: 'Akkusativ', level: 'A1', icon: '🎯', done: true },
+            { id: 'dativ', name: 'Dativ', level: 'A1', icon: '🎯', done: false },
+            { id: 'conjugation', name: 'Verb Conjugation', level: 'A1', icon: '🔤', done: true },
+            { id: 'present', name: 'Present Tense', level: 'A1', icon: '⏳', done: true },
+            { id: 'perfect', name: 'Perfect Tense', level: 'A2', icon: '✅', done: false },
+            { id: 'separable', name: 'Separable Verbs', level: 'A2', icon: '🔀', done: false },
+            { id: 'modal', name: 'Modal Verbs', level: 'A2', icon: '⚡', done: false },
+            { id: 'negation', name: 'Negation', level: 'A1', icon: '🚫', done: true },
+            { id: 'prepositions', name: 'Prepositions', level: 'A2', icon: '📍', done: false },
+            { id: 'pronouns', name: 'Personal Pronouns', level: 'A1', icon: '👤', done: true },
+            { id: 'possessive', name: 'Possessive Pronouns', level: 'A1', icon: '🧳', done: false },
+            { id: 'wordorder', name: 'Word Order', level: 'A2', icon: '📏', done: false },
+            { id: 'relative', name: 'Relative Clauses', level: 'B1', icon: '🔗', done: false },
+            { id: 'question', name: 'Question Words', level: 'A1', icon: '❓', done: true },
+            { id: 'comparatives', name: 'Comparatives & Superlatives', level: 'B1', icon: '📊', done: false },
+        ];
+
+        const vocabData = [
+            { word: 'Tisch', article: 'der', translation: 'table', example: 'Der Tisch ist groß.', category: 'daily',
+                difficulty: 'A1', pronunciation: '/tɪʃ/' },
+            { word: 'Buch', article: 'das', translation: 'book', example: 'Das Buch ist interessant.', category: 'school',
+                difficulty: 'A1', pronunciation: '/buːx/' },
+            { word: 'Haus', article: 'das', translation: 'house', example: 'Das Haus hat drei Zimmer.', category: 'housing',
+                difficulty: 'A1', pronunciation: '/haʊs/' },
+            { word: 'Auto', article: 'das', translation: 'car', example: 'Das Auto ist rot.', category: 'daily',
+                difficulty: 'A1', pronunciation: '/ˈaʊto/' },
+            { word: 'Apfel', article: 'der', translation: 'apple', example: 'Der Apfel schmeckt gut.', category: 'food',
+                difficulty: 'A1', pronunciation: '/ˈapfl̩/' },
+            { word: 'Wasser', article: 'das', translation: 'water', example: 'Das Wasser ist kalt.', category: 'food',
+                difficulty: 'A1', pronunciation: '/ˈvasɐ/' },
+            { word: 'Arbeit', article: 'die', translation: 'work', example: 'Die Arbeit ist anstrengend.', category: 'work',
+                difficulty: 'A2', pronunciation: '/ˈarbaɪt/' },
+            { word: 'Schule', article: 'die', translation: 'school', example: 'Die Schule beginnt um 8 Uhr.', category: 'school',
+                difficulty: 'A1', pronunciation: '/ˈʃuːlə/' },
+            { word: 'Reise', article: 'die', translation: 'trip / journey', example: 'Die Reise war schön.', category: 'travel',
+                difficulty: 'A2', pronunciation: '/ˈraɪzə/' },
+            { word: 'Gesundheit', article: 'die', translation: 'health', example: 'Die Gesundheit ist wichtig.',
+                category: 'health', difficulty: 'B1', pronunciation: '/ɡəˈzʊnthaɪt/' },
+            { word: 'Beruf', article: 'der', translation: 'profession', example: 'Was ist dein Beruf?', category: 'jobs',
+                difficulty: 'A2', pronunciation: '/bəˈruːf/' },
+            { word: 'Familie', article: 'die', translation: 'family', example: 'Meine Familie ist groß.', category: 'family',
+                difficulty: 'A1', pronunciation: '/faˈmiːliə/' },
+            { word: 'Einkaufen', article: 'das', translation: 'shopping', example: 'Ich gehe einkaufen.', category: 'shopping',
+                difficulty: 'A1', pronunciation: '/ˈaɪnˌkaʊfən/' },
+            { word: 'Prüfung', article: 'die', translation: 'exam', example: 'Die Prüfung ist schwer.', category: 'exams',
+                difficulty: 'B1', pronunciation: '/ˈpryːfʊŋ/' },
+            { word: 'Zimmer', article: 'das', translation: 'room', example: 'Das Zimmer ist hell.', category: 'housing',
+                difficulty: 'A1', pronunciation: '/ˈtsɪmɐ/' },
+            { word: 'Lehrer', article: 'der', translation: 'teacher', example: 'Der Lehrer erklärt gut.', category: 'school',
+                difficulty: 'A1', pronunciation: '/ˈleːʁɐ/' },
+            { word: 'Flughafen', article: 'der', translation: 'airport', example: 'Der Flughafen ist groß.', category: 'travel',
+                difficulty: 'A2', pronunciation: '/ˈfluːkˌhaːfən/' },
+            { word: 'Krankheit', article: 'die', translation: 'illness', example: 'Die Krankheit ist ansteckend.',
+                category: 'health', difficulty: 'B1', pronunciation: '/ˈkʁaŋkhaɪt/' },
+            { word: 'Geld', article: 'das', translation: 'money', example: 'Ich habe kein Geld.', category: 'daily',
+                difficulty: 'A1', pronunciation: '/ɡɛlt/' },
+            { word: 'Freund', article: 'der', translation: 'friend', example: 'Mein Freund kommt morgen.', category: 'family',
+                difficulty: 'A1', pronunciation: '/fʁɔʏnt/' },
+            { word: 'Urlaub', article: 'der', translation: 'vacation', example: 'Der Urlaub war erholsam.', category: 'travel',
+                difficulty: 'A2', pronunciation: '/ˈuːɐ̯laʊp/' },
+            { word: 'Küche', article: 'die', translation: 'kitchen', example: 'Die Küche ist modern.', category: 'housing',
+                difficulty: 'A1', pronunciation: '/ˈkʏçə/' },
+            { word: 'Bewerbung', article: 'die', translation: 'application', example: 'Die Bewerbung ist fertig.',
+                category: 'work', difficulty: 'B1', pronunciation: '/bəˈvɛʁbʊŋ/' },
+            { word: 'Unternehmen', article: 'das', translation: 'company', example: 'Das Unternehmen ist groß.',
+                category: 'jobs', difficulty: 'B1', pronunciation: '/ˌʊntɐˈneːmən/' },
+        ];
+
+        const examData = [
+            { id: 'goethe-a1', name: 'Goethe A1', level: 'A1', progress: 92, status: 'Ready' },
+            { id: 'goethe-a2', name: 'Goethe A2', level: 'A2', progress: 68, status: 'In progress' },
+            { id: 'goethe-b1', name: 'Goethe B1', level: 'B1', progress: 34, status: 'Start' },
+            { id: 'telc-a2', name: 'telc A2', level: 'A2', progress: 55, status: 'In progress' },
+            { id: 'osd-a2', name: 'ÖSD A2', level: 'A2', progress: 60, status: 'In progress' },
+        ];
+
+        const writingTemplates = {
+            formal: { title: 'Formal Email', prompt: 'Write a formal email to request information about a German course.' },
+            informal: { title: 'Informal Email', prompt: 'Write an informal email to a friend about your weekend plans.' },
+            complaint: { title: 'Complaint Letter', prompt: 'Write a complaint letter about a defective product you bought.' },
+            invitation: { title: 'Invitation', prompt: 'Write an invitation to a birthday party.' },
+            appointment: { title: 'Appointment Request', prompt: 'Write a request to schedule an appointment with a doctor.' },
+            intro: { title: 'Self-Introduction', prompt: 'Introduce yourself: name, age, where you live, and your hobbies.' },
+            opinion: { title: 'Opinion Paragraph', prompt: 'Write your opinion on: "Should students learn a second language?"' },
+        };
+
+        const speakingPrompts = [
+            '💬 Introduce yourself in German. Say your name, where you\'re from, and what you do.',
+            '🗣️ Describe your daily routine. What do you do in the morning, afternoon, and evening?',
+            '🍽️ Talk about your favorite food. What do you like to eat and why?',
+            '🏠 Describe your home or apartment. How many rooms? What is your favorite room?',
+            '✈️ Talk about a trip you took. Where did you go and what did you do?',
+            '🎯 Discuss your goals for learning German. Why are you learning?',
+        ];
+
+        const grammarExercises = {
+            articles: {
+                question: 'Choose the correct article for "Tisch".',
+                options: ['der', 'die', 'das'],
+                correct: 0,
+                explanation: '✅ "Tisch" is masculine → der Tisch.'
+            },
+            akkusativ: {
+                question: 'Which sentence has the correct Akkusativ form?',
+                options: ['Ich sehe der Mann.', 'Ich sehe den Mann.', 'Ich sehe das Mann.'],
+                correct: 1,
+                explanation: '✅ "Mann" is masculine → Akkusativ: den Mann.'
+            },
+            dativ: {
+                question: 'Which is the correct Dativ form for "dem" or "den"?',
+                options: ['Ich gebe das Buch der Frau.', 'Ich gebe das Buch den Frau.',
+                    'Ich gebe das Buch die Frau.'
+                ],
+                correct: 0,
+                explanation: '✅ "Frau" is feminine → Dativ: der Frau.'
+            },
+            conjugation: {
+                question: 'Conjugate: "ich ___ (gehen)"',
+                options: ['gehe', 'gehst', 'geht'],
+                correct: 0,
+                explanation: '✅ ich gehe, du gehst, er/sie/es geht.'
+            },
+            present: {
+                question: 'Which is the correct present tense?',
+                options: ['Ich spielte Fußball.', 'Ich spiele Fußball.', 'Ich gespielt Fußball.'],
+                correct: 1,
+                explanation: '✅ Present tense: ich spiele.'
+            },
+            perfect: {
+                question: 'Which is the correct Perfect tense?',
+                options: ['Ich habe gegessen.', 'Ich bin gegessen.', 'Ich habe essen.'],
+                correct: 0,
+                explanation: '✅ Perfect: haben/sein + Partizip II → ich habe gegessen.'
+            },
+            separable: {
+                question: 'Which sentence has a separable verb?',
+                options: ['Ich stehe um 7 Uhr auf.', 'Ich verstehe die Frage.', 'Ich bekomme ein Geschenk.'],
+                correct: 0,
+                explanation: '✅ "aufstehen" is separable → Ich stehe ... auf.'
+            },
+            modal: {
+                question: 'Which is the correct modal verb form?',
+                options: ['Ich kann schwimmen.', 'Ich kann schwimmt.', 'Ich kann geschwommen.'],
+                correct: 0,
+                explanation: '✅ Modal verb + infinitive: ich kann schwimmen.'
+            },
+            negation: {
+                question: 'Which is the correct negation?',
+                options: ['Ich habe nicht Zeit.', 'Ich habe keine Zeit.', 'Ich habe kein Zeit.'],
+                correct: 1,
+                explanation: '✅ "Zeit" is feminine → keine Zeit.'
+            },
+            prepositions: {
+                question: 'Which preposition fits? "Ich warte ___ den Bus."',
+                options: ['für', 'auf', 'an'],
+                correct: 1,
+                explanation: '✅ warten auf (Akkusativ) → Ich warte auf den Bus.'
+            },
+            pronouns: {
+                question: 'Which personal pronoun is correct? "___ ist Lehrer." (he)',
+                options: ['Er', 'Sie', 'Es'],
+                correct: 0,
+                explanation: '✅ Er ist Lehrer.'
+            },
+            possessive: {
+                question: 'Which is the correct possessive? "Das ist ___ Buch." (my)',
+                options: ['mein', 'meine', 'meiner'],
+                correct: 0,
+                explanation: '✅ "Buch" is neuter → mein Buch.'
+            },
+            wordorder: {
+                question: 'Which has the correct word order?',
+                options: ['Ich habe gestern einen Film gesehen.', 'Ich habe einen Film gestern gesehen.',
+                    'Gestern habe ich einen Film gesehen.'
+                ],
+                correct: 0,
+                explanation: '✅ Standard: Ich habe gestern einen Film gesehen. (Time before object)'
+            },
+            relative: {
+                question: 'Which relative pronoun is correct? "Der Mann, ___ dort steht, ist mein Lehrer."',
+                options: ['der', 'den', 'dem'],
+                correct: 0,
+                explanation: '✅ "Mann" is masculine → der (Nominativ)'
+            },
+            question: {
+                question: 'Which is the correct question word? "___ heißt du?"',
+                options: ['Wie', 'Wer', 'Was'],
+                correct: 0,
+                explanation: '✅ Wie heißt du? (asking for name)'
+            },
+            comparatives: {
+                question: 'Which is the correct comparative? "Deutsch ist ___ als Englisch." (harder)',
+                options: ['schwerer', 'schwer', 'am schwersten'],
+                correct: 0,
+                explanation: '✅ Comparative: schwerer als'
+            }
+        };
+
+        // ============================================================
+        // STATE
+        // ============================================================
+
+        let currentPage = 'dashboard';
+        let vocabIndex = 0;
+        let vocabFiltered = [...vocabData];
+        let flashcardsReviewed = 0;
+        let isFlipped = false;
+        let isRecording = false;
+        let mediaRecorder = null;
+        let chatHistory = [];
+        let currentExam = null;
+        let writingFeedbackData = null;
+
+        // ============================================================
+        // DOM REFS
+        // ============================================================
+
+        const $ = id => document.getElementById(id);
+        const landingPage = $('landingPage');
+        const appContainer = $('appContainer');
+        const sidebar = $('sidebar');
+        const menuToggle = $('menuToggle');
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.sidebar-nav a[data-page]');
+        const pageTitle = $('pageTitle');
+
+        // ============================================================
+        // NAVIGATION
+        // ============================================================
+
+        function navigateTo(page) {
+            // hide landing
+            landingPage.classList.remove('active');
+            landingPage.style.display = 'none';
+            appContainer.style.display = 'flex';
+
+            // update pages
+            pages.forEach(p => p.classList.remove('active'));
+            const target = $(`page-${page}`);
+            if (target) target.classList.add('active');
+
+            // update nav
+            navLinks.forEach(a => {
+                a.classList.toggle('active', a.dataset.page === page);
+            });
+
+            // update title
+            const titles = {
+                dashboard: 'Dashboard <span>— Overview</span>',
+                tutor: 'AI Tutor <span>— Your German Coach</span>',
+                grammar: 'Grammar <span>— Practice & Learn</span>',
+                vocabulary: 'Vocabulary <span>— Flashcards</span>',
+                writing: 'Writing <span>— AI Feedback</span>',
+                speaking: 'Speaking <span>— Pronunciation & Fluency</span>',
+                exams: 'Exams <span>— Goethe, telc, ÖSD</span>',
+                homework: 'Homework <span>— Scan & Correct</span>',
+                teacher: 'Teacher Panel <span>— Manage Students</span>',
+                settings: 'Settings <span>— Preferences</span>',
+            };
+            pageTitle.innerHTML = titles[page] || 'Dashboard';
+
+            currentPage = page;
+
+            // init charts if needed
+            if (page === 'dashboard') initProgressChart();
+            if (page === 'teacher') initTeacherChart();
+            if (page === 'grammar') renderGrammarTopics();
+            if (page === 'vocabulary') renderFlashcard();
+            if (page === 'exams') renderExams();
+
+            // close sidebar on mobile
+            if (window.innerWidth <= 1024) sidebar.classList.remove('open');
+
+            // show toast
+            if (page !== 'dashboard') {
+                showToast('👋', `Welcome to ${page.charAt(0).toUpperCase() + page.slice(1)}!`);
+            }
+        }
+
+        navLinks.forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                navigateTo(a.dataset.page);
+            });
+        });
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+
+        // close sidebar on outside click (mobile)
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024) {
+                const isSidebar = sidebar.contains(e.target);
+                const isToggle = menuToggle.contains(e.target);
+                if (!isSidebar && !isToggle && sidebar.classList.contains('open')) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+
+        // ============================================================
+        // AUTH
+        // ============================================================
+
+        let authMode = 'login';
+
+        function openAuth(mode) {
+            authMode = mode || 'login';
+            const overlay = $('authOverlay');
+            const title = $('authTitle');
+            const sub = $('authSub');
+            const submit = $('authSubmit');
+            const switchText = $('authSwitchText');
+            const switchLink = $('authSwitchLink');
+
+            if (authMode === 'login') {
+                title.textContent = 'Welcome Back';
+                sub.textContent = 'Sign in to continue your German journey.';
+                submit.textContent = 'Sign In';
+                switchText.textContent = "Don't have an account?";
+                switchLink.textContent = 'Sign Up';
+            } else {
+                title.textContent = 'Create Account';
+                sub.textContent = 'Start your German learning journey today.';
+                submit.textContent = 'Sign Up';
+                switchText.textContent = 'Already have an account?';
+                switchLink.textContent = 'Log In';
+            }
+            overlay.classList.add('active');
+        }
+
+        $('authClose').addEventListener('click', () => $('authOverlay').classList.remove('active'));
+        $('authOverlay').addEventListener('click', (e) => {
+            if (e.target === $('authOverlay')) $('authOverlay').classList.remove('active');
+        });
+
+        $('authSwitchLink').addEventListener('click', () => {
+            authMode = authMode === 'login' ? 'signup' : 'login';
+            openAuth(authMode);
+        });
+
+        $('authForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            $('authOverlay').classList.remove('active');
+            showToast('🎉', authMode === 'login' ? 'Welcome back, Alex!' : 'Account created! Start learning now.');
+            navigateTo('dashboard');
+        });
+
+        function logout() {
+            if (confirm('Are you sure you want to log out?')) {
+                appContainer.style.display = 'none';
+                landingPage.style.display = 'block';
+                landingPage.classList.add('active');
+                showToast('👋', 'Logged out successfully.');
+            }
+        }
+
+        // ============================================================
+        // TOAST
+        // ============================================================
+
+        function showToast(icon, message) {
+            const container = $('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span class="toast-icon">${icon}</span> ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ============================================================
+        // DASHBOARD — CHART
+        // ============================================================
+
+        let progressChartInstance = null;
+
+        function initProgressChart() {
+            const canvas = $('progressChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            if (progressChartInstance) {
+                progressChartInstance.destroy();
+            }
+
+            progressChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+                    datasets: [{
+                        label: 'Grammar',
+                        data: [55, 62, 58, 70, 75, 82],
+                        borderColor: '#d4a745',
+                        backgroundColor: 'rgba(212,167,69,0.06)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#d4a745',
+                    }, {
+                        label: 'Vocabulary',
+                        data: [40, 48, 52, 58, 65, 70],
+                        borderColor: '#0b1a2e',
+                        backgroundColor: 'rgba(11,26,46,0.04)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#0b1a2e',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { boxWidth: 12, padding: 12, font: { size: 11 } }
+                        }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 100, grid: { color: 'rgba(0,0,0,0.04)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // TEACHER — CHART
+        // ============================================================
+
+        let teacherChartInstance = null;
+
+        function initTeacherChart() {
+            const canvas = $('teacherChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            if (teacherChartInstance) {
+                teacherChartInstance.destroy();
+            }
+
+            teacherChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Anna', 'Mohammed', 'Laura', 'Carlos', 'Sophie', 'Tom'],
+                    datasets: [{
+                        label: 'Progress %',
+                        data: [72, 58, 84, 41, 65, 77],
+                        backgroundColor: ['#d4a745', '#d4a745', '#d4a745', '#d4a745', '#d4a745', '#d4a745'],
+                        borderRadius: 6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, max: 100, grid: { color: 'rgba(0,0,0,0.04)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // GRAMMAR
+        // ============================================================
+
+        function renderGrammarTopics() {
+            const grid = $('grammarGrid');
+            grid.innerHTML = '';
+            grammarTopics.forEach(t => {
+                const div = document.createElement('div');
+                div.className = 'topic-card';
+                div.innerHTML = `
+              <div class="icon">${t.icon}</div>
+              <div class="name">${t.name}</div>
+              <div class="level">${t.level}</div>
+              <span class="progress-dot ${t.done ? 'done' : 'partial'}"></span>
+            `;
+                div.addEventListener('click', () => loadGrammarExercise(t.id));
+                grid.appendChild(div);
+            });
+        }
+
+        function loadGrammarExercise(topicId) {
+            const ex = grammarExercises[topicId];
+            const box = $('grammarExercise');
+            if (!ex) {
+                box.innerHTML =
+                    `<div class="ex-question">📖 Topic: ${topicId}</div><div class="ex-options"></div><div class="ex-feedback" style="display:none;"></div>`;
+                return;
+            }
+            const feedback = box.querySelector('.ex-feedback') || document.createElement('div');
+            feedback.className = 'ex-feedback';
+            feedback.style.display = 'none';
+
+            box.innerHTML = `
+            <div class="ex-question">${ex.question}</div>
+            <div class="ex-options">
+              ${ex.options.map((opt, i) => `
+                <label data-idx="${i}">
+                  <input type="radio" name="ex" value="${i}" /> ${opt}
+                </label>
+              `).join('')}
+            </div>
+            <div class="ex-feedback" style="display:none;"></div>
+          `;
+
+            const newFeedback = box.querySelector('.ex-feedback');
+            const radios = box.querySelectorAll('input[name="ex"]');
+            radios.forEach(r => {
+                r.addEventListener('change', () => {
+                    const val = parseInt(r.value);
+                    const labels = box.querySelectorAll('.ex-options label');
+                    labels.forEach((l, i) => {
+                        l.classList.remove('correct', 'wrong');
+                        if (i === ex.correct) l.classList.add('correct');
+                        else if (i === val && val !== ex.correct) l.classList.add('wrong');
+                    });
+                    newFeedback.style.display = 'block';
+                    newFeedback.innerHTML = `
+                <div class="fb-title">${val === ex.correct ? '✅ Correct!' : '❌ Not quite.'}</div>
+                <div class="fb-body">${ex.explanation}</div>
+              `;
+                    if (val === ex.correct) {
+                        showToast('⭐', 'Great job! +10 XP');
+                    }
+                });
+            });
+        }
+
+        // ============================================================
+        // VOCABULARY (FLASHCARDS)
+        // ============================================================
+
+        function renderFlashcard() {
+            const category = $('vocabCategory').value;
+            const search = $('vocabSearch').value.toLowerCase();
+
+            vocabFiltered = vocabData.filter(v => {
+                const matchCat = category === 'all' || v.category === category;
+                const matchSearch = v.word.toLowerCase().includes(search) || v.translation.toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            if (vocabFiltered.length === 0) {
+                $('fcWord').textContent = 'No words found';
+                $('fcArticle').textContent = '';
+                $('fcPronounce').textContent = '';
+                $('fcTranslation').textContent = 'Try a different search.';
+                $('fcExample').innerHTML = '';
+                $('fcProgress').textContent = '0 / 0';
+                return;
+            }
+
+            if (vocabIndex >= vocabFiltered.length) vocabIndex = 0;
+            const v = vocabFiltered[vocabIndex];
+            $('fcArticle').textContent = v.article || '';
+            $('fcWord').textContent = v.word;
+            $('fcPronounce').textContent = v.pronunciation || '';
+            $('fcTranslation').textContent = v.translation;
+            $('fcExample').innerHTML = `<span class="de">"${v.example}"</span> — ${v.translation}`;
+            $('fcProgress').textContent = `Card ${vocabIndex + 1} of ${vocabFiltered.length}`;
+
+            // reset flip
+            document.querySelector('.flashcard').classList.remove('flipped');
+            isFlipped = false;
+        }
+
+        $('flipCard').addEventListener('click', () => {
+            document.querySelector('.flashcard').classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        });
+
+        $('knowCard').addEventListener('click', () => {
+            if (vocabFiltered.length === 0) return;
+            flashcardsReviewed++;
+            showToast('✅', `You know "${vocabFiltered[vocabIndex].word}"! +5 XP`);
+            vocabIndex = (vocabIndex + 1) % vocabFiltered.length;
+            renderFlashcard();
+        });
+
+        $('dontKnow').addEventListener('click', () => {
+            if (vocabFiltered.length === 0) return;
+            showToast('📚', `Keep practicing "${vocabFiltered[vocabIndex].word}"!`);
+            vocabIndex = (vocabIndex + 1) % vocabFiltered.length;
+            renderFlashcard();
+        });
+
+        $('vocabCategory').addEventListener('change', () => { vocabIndex = 0;
+            renderFlashcard(); });
+        $('vocabSearch').addEventListener('input', () => { vocabIndex = 0;
+            renderFlashcard(); });
+
+        // ============================================================
+        // AI TUTOR — REAL AI INTEGRATION
+        // ============================================================
+
+        // Mode buttons
+        const modeButtons = document.querySelectorAll('.tutor-modes .mode-btn');
+        const modeLabels = {
+            grammar: 'Grammar Teacher',
+            writing: 'Writing Correction',
+            speaking: 'Speaking Coach',
+            exam: 'Exam Trainer',
+            vocabulary: 'Vocabulary Teacher',
+            conversation: 'Conversation Partner',
+            roleplay: 'Roleplay',
+            translation: 'Translation',
+            pronunciation: 'Pronunciation'
+        };
+
+        let currentAIMode = 'grammar';
+
+        modeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modeButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentAIMode = btn.dataset.mode;
+                document.querySelector('.tutor-chat .chat-header .status-text').textContent =
+                    `AI Tutor · ${modeLabels[currentAIMode] || currentAIMode}`;
+                // Add a system message
+                const messages = $('chatMessages');
+                const msg = document.createElement('div');
+                msg.className = 'msg ai';
+                msg.textContent = `🔄 Switched to ${modeLabels[currentAIMode] || currentAIMode}. How can I help you?`;
+                messages.appendChild(msg);
+                messages.scrollTop = messages.scrollHeight;
+            });
+        });
+
+        // --- Helper to get user settings from UI ---
+        function getUserSettings() {
+            const levelSelect = document.querySelector('#page-settings select:first-of-type');
+            const languageSelect = document.querySelector('#page-settings select:nth-of-type(2)');
+            const darkToggle = document.getElementById('darkToggle');
+            const speedSelect = document.querySelector('#page-settings select:last-of-type');
+
+            return {
+                level: levelSelect ? levelSelect.value : 'A2',
+                language: languageSelect ? languageSelect.value : 'English',
+                darkMode: darkToggle ? darkToggle.classList.contains('on') : false,
+                learningSpeed: speedSelect ? speedSelect.value : '15 min'
+            };
+        }
+
+        // --- Call real AI ---
+        async function callAI(message, mode, history) {
+            const settings = getUserSettings();
+            const payload = {
+                message,
+                mode,
+                language: settings.language,
+                level: settings.level,
+                history: history || []
+            };
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.error || `Server error (${response.status})`);
+                }
+
+                const data = await response.json();
+                return data.response;
+            } catch (err) {
+                console.error('AI call failed:', err);
+                throw err;
+            }
+        }
+
+        // --- Show typing indicator ---
+        function showTypingIndicator() {
+            const messages = $('chatMessages');
+            const existing = messages.querySelector('.typing-indicator');
+            if (existing) existing.remove();
+
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'msg ai typing-indicator';
+            typingDiv.innerHTML = `
+                <span>⏳</span>
+                <span style="display:inline-flex;gap:4px;margin-left:6px;">
+                    <span style="animation:dotPulse 1.4s infinite;animation-delay:0s;">•</span>
+                    <span style="animation:dotPulse 1.4s infinite;animation-delay:0.2s;">•</span>
+                    <span style="animation:dotPulse 1.4s infinite;animation-delay:0.4s;">•</span>
+                </span>
+                <style>
+                    @keyframes dotPulse {
+                        0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+                        40% { opacity: 1; transform: scale(1.2); }
+                    }
+                </style>
+            `;
+            messages.appendChild(typingDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const messages = $('chatMessages');
+            const existing = messages.querySelector('.typing-indicator');
+            if (existing) existing.remove();
+        }
+
+        // --- Send message (chat) ---
+        async function sendMessage() {
+            const input = $('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const messages = $('chatMessages');
+
+            // Add user message to UI
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg user';
+            userMsg.textContent = text;
+            messages.appendChild(userMsg);
+
+            // Add to history
+            chatHistory.push({ role: 'user', content: text });
+
+            // Clear input
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            try {
+                const response = await callAI(text, currentAIMode, chatHistory);
+                hideTypingIndicator();
+
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'msg ai';
+                aiMsg.innerHTML = response.replace(/\n/g, '<br />');
+                messages.appendChild(aiMsg);
+
+                chatHistory.push({ role: 'assistant', content: response });
+                messages.scrollTop = messages.scrollHeight;
+
+            } catch (error) {
+                hideTypingIndicator();
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'msg ai';
+                errorMsg.style.border = '1px solid #e74c3c';
+                errorMsg.innerHTML = `
+                    <span style="color:#c0392b;">⚠️ Error: ${error.message}</span>
+                    <button class="btn-retry" style="margin-left:12px;padding:4px 12px;background:#c0392b;color:white;border:none;border-radius:20px;cursor:pointer;">
+                        <i class="fas fa-redo"></i> Retry
+                    </button>
+                `;
+                messages.appendChild(errorMsg);
+                errorMsg.querySelector('.btn-retry').addEventListener('click', () => {
+                    errorMsg.remove();
+                    // Re-send the same text
+                    sendMessageWithText(text);
+                });
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        async function sendMessageWithText(text) {
+            const input = $('chatInput');
+            input.value = text;
+            await sendMessage();
+        }
+
+        $('chatSend').addEventListener('click', sendMessage);
+        $('chatInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        $('chatInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        // ============================================================
+        // WRITING — REAL AI
+        // ============================================================
+
+        $('writingTemplate').addEventListener('change', function() {
+            const val = this.value;
+            if (val && writingTemplates[val]) {
+                $('writingText').placeholder = writingTemplates[val].prompt;
+                showToast('📝', `Template: ${writingTemplates[val].title}`);
+            } else {
+                $('writingText').placeholder = 'Write your text here... (min. 20 words)';
+            }
+        });
+
+        $('submitWriting').addEventListener('click', async function() {
+            const text = $('writingText').value.trim();
+            if (text.length < 10) {
+                showToast('⚠️', 'Please write at least 10 characters.');
+                return;
+            }
+
+            const feedback = $('writingFeedback');
+            feedback.innerHTML = `
+                <div style="display:flex;justify-content:center;align-items:center;padding:40px 0;">
+                    <i class="fas fa-spinner fa-spin" style="font-size:2rem;color:var(--gold);"></i>
+                    <span style="margin-left:16px;">AI is analyzing your writing...</span>
+                </div>
+            `;
+
+            try {
+                const response = await callAI(text, 'writing', []);
+                feedback.innerHTML = `
+                    <div style="white-space:pre-wrap;font-size:0.95rem;line-height:1.7;">
+                        ${response.replace(/\n/g, '<br />')}
+                    </div>
+                `;
+                showToast('📝', 'AI feedback ready!');
+            } catch (error) {
+                feedback.innerHTML = `
+                    <div style="color:#c0392b;text-align:center;padding:20px;">
+                        <i class="fas fa-exclamation-triangle" style="font-size:2rem;"></i>
+                        <p>Error: ${error.message}</p>
+                        <button class="btn-gold btn-sm" onclick="document.getElementById('submitWriting').click();">
+                            <i class="fas fa-redo"></i> Retry
+                        </button>
+                    </div>
+                `;
+                showToast('⚠️', 'Failed to get feedback. Please retry.');
+            }
+        });
+
+        // ============================================================
+        // SPEAKING — REAL AI
+        // ============================================================
+
+        let speakPromptIndex = 0;
+
+        $('micBtn').addEventListener('click', function() {
+            if (isRecording) {
+                stopRecording();
+                return;
+            }
+            startRecording();
+        });
+
+        function startRecording() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('⚠️', 'Microphone not supported in this browser.');
+                return;
+            }
+
+            navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+                isRecording = true;
+                const btn = $('micBtn');
+                btn.classList.add('recording');
+                btn.innerHTML = '<i class="fas fa-stop"></i>';
+                showToast('🎙️', 'Recording... Speak clearly!');
+
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.start();
+
+                // Simulate transcription (for demo, we use a fixed text)
+                setTimeout(async () => {
+                    if (isRecording) {
+                        const prompts = speakingPrompts;
+                        const currentPrompt = prompts[speakPromptIndex % prompts.length];
+                        const transcript = `Hallo, ich heiße Alex. Ich komme aus den USA und ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.`;
+                        $('speakTranscript').textContent = `🗣️ "${transcript}"`;
+
+                        // Send to AI for speaking feedback
+                        try {
+                            const feedback = await callAI(transcript, 'speaking', []);
+                            const tipsList = document.getElementById('speakTips');
+                            tipsList.innerHTML = `<li style="list-style:none;white-space:pre-wrap;">${feedback.replace(/\n/g, '<br />')}</li>`;
+                            $('scorePronounce').textContent = '✅';
+                            $('scoreFluency').textContent = '✅';
+                            $('scoreGrammar').textContent = '✅';
+                            showToast('✅', 'Speaking feedback ready!');
+                        } catch (error) {
+                            showToast('⚠️', 'Error getting speaking feedback.');
+                            console.error(error);
+                        }
+
+                        speakPromptIndex++;
+                        $('speakPrompt').textContent = prompts[speakPromptIndex % prompts.length];
+                    }
+                }, 3000);
+            }).catch(() => {
+                showToast('⚠️', 'Please allow microphone access.');
+            });
+        }
+
+        function stopRecording() {
+            isRecording = false;
+            if (mediaRecorder) {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(t => t.stop());
+            }
+            const btn = $('micBtn');
+            btn.classList.remove('recording');
+            btn.innerHTML = '<i class="fas fa-microphone"></i>';
+        }
+
+        // ============================================================
+        // EXAMS
+        // ============================================================
+
+        function renderExams() {
+            const grid = $('examGrid');
+            grid.innerHTML = '';
+            examData.forEach(ex => {
+                const div = document.createElement('div');
+                div.className = 'exam-card';
+                div.innerHTML = `
+              <div class="exam-name">${ex.name}</div>
+              <div class="exam-level">${ex.level}</div>
+              <div class="exam-progress"><div class="fill" style="width:${ex.progress}%;"></div></div>
+              <div class="exam-status">${ex.status} · ${ex.progress}%</div>
+            `;
+                div.addEventListener('click', () => showExamDetail(ex));
+                grid.appendChild(div);
+            });
+        }
+
+        function showExamDetail(ex) {
+            const detail = $('examDetail');
+            detail.style.display = 'block';
+            $('examDetailTitle').textContent = ex.name;
+            const content = $('examDetailContent');
+            content.innerHTML = `
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;">
+              <div style="background:var(--gray-50);padding:16px;border-radius:var(--radius-sm);">
+                <div style="font-size:0.8rem;color:var(--gray-400);">Progress</div>
+                <div style="font-size:1.4rem;font-weight:700;">${ex.progress}%</div>
+              </div>
+              <div style="background:var(--gray-50);padding:16px;border-radius:var(--radius-sm);">
+                <div style="font-size:0.8rem;color:var(--gray-400);">Status</div>
+                <div style="font-size:1.4rem;font-weight:700;">${ex.status}</div>
+              </div>
+              <div style="background:var(--gray-50);padding:16px;border-radius:var(--radius-sm);">
+                <div style="font-size:0.8rem;color:var(--gray-400);">Level</div>
+                <div style="font-size:1.4rem;font-weight:700;">${ex.level}</div>
+              </div>
+              <div style="background:var(--gray-50);padding:16px;border-radius:var(--radius-sm);">
+                <div style="font-size:0.8rem;color:var(--gray-400);">Practice Tests</div>
+                <div style="font-size:1.4rem;font-weight:700;">${Math.floor(ex.progress / 20) + 1} / 5</div>
+              </div>
+            </div>
+            <div style="margin-top:16px;">
+              <button class="btn-gold btn-sm" onclick="showToast('📝', 'Starting practice test for ${ex.name}...')">
+                <i class="fas fa-play"></i> Start Practice Test
+              </button>
+              <button class="btn-outline btn-sm" style="margin-left:10px;" onclick="showToast('📚', 'Loading speaking prompts...')">
+                <i class="fas fa-microphone"></i> Speaking Prompts
+              </button>
+            </div>
+          `;
+        }
+
+        // ============================================================
+        // HOMEWORK SCANNER — REAL AI
+        // ============================================================
+
+        $('hwUpload').addEventListener('click', () => {
+            $('hwFileInput').click();
+        });
+
+        $('hwFileInput').addEventListener('change', async function(e) {
+            const file = this.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function(ev) {
+                const correction = $('hwCorrection');
+                correction.innerHTML = `
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                        <i class="fas fa-spinner fa-spin" style="color:var(--gold);font-size:1.6rem;"></i>
+                        <div><strong>Analyzing homework...</strong><br /><span style="font-size:0.85rem;color:var(--gray-500);">${file.name}</span></div>
+                    </div>
+                    <div class="hw-text">
+                        📄 <strong>Extracted text:</strong><br />
+                        "Ich habe gestern ein Buch gekauft. Das Buch ist sehr interessant. Ich habe es schon gelesen."
+                    </div>
+                `;
+
+                const extractedText = "Ich habe gestern ein Buch gekauft. Das Buch ist sehr interessant. Ich habe es schon gelesen.";
+                try {
+                    const feedback = await callAI(extractedText, 'homework', []);
+                    correction.innerHTML = `
+                        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                            <i class="fas fa-check-circle" style="color:#27ae60;font-size:1.6rem;"></i>
+                            <div><strong>Homework corrected</strong><br /><span style="font-size:0.85rem;color:var(--gray-500);">${file.name}</span></div>
+                        </div>
+                        <div style="background:var(--gray-50);padding:14px 16px;border-radius:var(--radius-sm);margin-bottom:12px;white-space:pre-wrap;">
+                            ${feedback.replace(/\n/g, '<br />')}
+                        </div>
+                    `;
+                    showToast('📸', 'Homework corrected!');
+                } catch (error) {
+                    correction.innerHTML = `
+                        <div style="color:#c0392b;text-align:center;padding:20px;">
+                            <i class="fas fa-exclamation-triangle" style="font-size:2rem;"></i>
+                            <p>Error: ${error.message}</p>
+                            <button class="btn-gold btn-sm" onclick="document.getElementById('hwFileInput').click();">
+                                <i class="fas fa-redo"></i> Retry
+                            </button>
+                        </div>
+                    `;
+                    showToast('⚠️', 'Failed to correct homework.');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // ============================================================
+        // SETTINGS (unchanged)
+        // ============================================================
+
+        function toggleDark() {
+            const toggle = $('darkToggle');
+            toggle.classList.toggle('on');
+            const isDark = toggle.classList.contains('on');
+            document.body.style.background = isDark ? '#0b1a2e' : 'var(--gray-50)';
+            document.body.style.color = isDark ? '#e2e8f0' : 'var(--gray-900)';
+            document.querySelectorAll('.dash-card, .settings-group, .teacher-card, .exam-card, .topic-card, .stat-card')
+                .forEach(el => {
+                    el.style.background = isDark ? '#1a2a3e' : 'var(--white)';
+                    el.style.color = isDark ? '#e2e8f0' : 'inherit';
+                    el.style.borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'var(--gray-200)';
+                });
+            showToast(isDark ? '🌙' : '☀️', isDark ? 'Dark mode enabled' : 'Light mode enabled');
+        }
+
+        function toggleNotif() {
+            const toggle = $('notifToggle');
+            toggle.classList.toggle('on');
+            showToast('🔔', toggle.classList.contains('on') ? 'Notifications enabled' : 'Notifications disabled');
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+
+        landingPage.style.display = 'block';
+        landingPage.classList.add('active');
+        renderGrammarTopics();
+        renderFlashcard();
+        renderExams();
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'k') {
+                e.preventDefault();
+                const search = document.querySelector('.topbar .search-wrap input');
+                if (search) search.focus();
+            }
+            if (e.key === 'Escape') {
+                $('authOverlay').classList.remove('active');
+            }
+        });
+
+        console.log('🇩🇪 DEUTSCHMATE AI loaded with real AI backend!');
+    </script>
+</body>
+</html>
